@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqiqah d'Imane — Invitation Digitale</title>
+
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Polices Google Fonts (Français & Arabe calligraphique) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        powder: {
+                            50: '#fff9fa',
+                            100: '#fdf0f3',
+                            200: '#f7e4e8',
+                            300: '#edd0d6',
+                            400: '#dfaab5',
+                            500: '#c97b8c',
+                            600: '#9e475a',
+                            700: '#7a3041',
+                        },
+                        rosegold: {
+                            light: '#eed3c0',
+                            DEFAULT: '#d4a373',
+                            dark: '#b07d4f',
+                        }
+                    },
+                    fontFamily: {
+                        vibes: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        ruqaa: ['"Aref Ruqaa"', 'serif'],
+                        amiri: ['"Amiri"', 'serif'],
+                        kufi: ['"Reem Kufi"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --powder-pink: #f7e4e8;
+            --antique-rose: #c97b8c;
+            --soft-raspberry: #9e475a;
+            --pearl-cream: #fff9fa;
+            --rose-gold: #d4a373;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3dce1;
+            background-image:
+                radial-gradient(circle at 20% 20%, #fff6f8 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, #ebd0d6 0%, #e5c3cb 100%);
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--soft-raspberry);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        html[lang="ar"] body {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Coque principale mobile-first centrée sur ordinateur */
+        .app-shell {
+            max-width: 440px;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--pearl-cream);
+            box-shadow: 0 25px 60px rgba(158, 71, 90, 0.25), 0 0 0 1px rgba(201, 123, 140, 0.3);
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+           ÉCRAN 1 : ENVELOPPE INTERACTIVE (enveloppe rose2.jpg)
+           ========================================================= */
+        #envelope-screen {
+            position: fixed;
+            inset: 0;
+            max-width: 440px;
+            margin: 0 auto;
+            z-index: 50;
+            direction: ltr; /* Empêche l'inversion horizontale de l'image en mode arabe */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f7e4e8;
+            background-image: url('enveloppe rose2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.1s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Voile dégradé léger en haut et en bas pour garantir la lisibilité */
+        #envelope-screen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 249, 250, 0.88) 0%,
+                rgba(255, 249, 250, 0.14) 28%,
+                rgba(247, 228, 232, 0.08) 68%,
+                rgba(255, 249, 250, 0.92) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #envelope-screen.opened {
+            opacity: 0;
+            transform: scale(1.1);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Halo pulsant centré sur le camée cygne de l'enveloppe */
+        .cameo-hotspot {
+            position: absolute;
+            top: 52.5%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 108px;
+            height: 124px;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cameo-pulse {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 25px rgba(201, 123, 140, 0.75), inset 0 0 18px rgba(212, 163, 115, 0.55);
+            animation: pulseCameo 2.4s infinite ease-in-out;
+        }
+
+        .cameo-pulse-outer {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(201, 123, 140, 0.7);
+            animation: pulseCameo 2.4s infinite ease-in-out 1.2s;
+        }
+
+        @keyframes pulseCameo {
+            0% { transform: scale(0.92); opacity: 0.95; }
+            50% { transform: scale(1.13); opacity: 0.35; }
+            100% { transform: scale(0.92); opacity: 0.95; }
+        }
+
+        /* =========================================================
+           ÉCRAN 2 : CARTE D'INVITATION DANS LE CADRE (cadre rose3.jpg)
+           ========================================================= */
+        #invitation-screen {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+        }
+
+        #invitation-screen.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lace-card-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 110vh;
+            background-color: #f7e4e8;
+            background-image: url('cadre rose3.jpg');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Marges étudiées pour respecter le cadre dentelle et éviter le nœud en haut à gauche */
+            padding: 5.2rem 2.35rem 4.4rem 2.35rem;
+            text-align: center;
+        }
+
+        /* Fallback motif dentelle CSS au cas où l'image locale n'est pas encore chargée */
+        .lace-card-wrapper.fallback-frame {
+            background-image: none;
+            background-color: #f7e4e8;
+            border: 14px solid #fff9fa;
+            box-shadow: inset 0 0 0 2px #dfaab5, inset 0 0 25px rgba(201, 123, 140, 0.25);
+        }
+
+        /* Zone de dégagement en haut à gauche pour le nœud en dentelle */
+        .bow-clearance {
+            padding-top: 1.45rem;
+        }
+
+        /* Verset coranique doré */
+        .quran-verse-gold {
+            background: linear-gradient(135deg, #9c6b3b 0%, #d4a373 45%, #b07d4f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85));
+        }
+
+        /* Séparateur ornemental or rose & framboise */
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 82%;
+            margin: 0.45rem auto;
+        }
+
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, #c97b8c, #d4a373, transparent);
+        }
+
+        /* Effet scintillement doux sur le prénom */
+        .shimmer-text {
+            background: linear-gradient(120deg, #9e475a 15%, #c97b8c 45%, #d4a373 55%, #9e475a 85%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerFlow 5s linear infinite;
+        }
+
+        @keyframes shimmerFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* Animation flottante douce */
+        .float-gentle {
+            animation: floatGentle 3.6s ease-in-out infinite;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Boutons pill rose poudré & framboise */
+        .btn-princess-primary {
+            background: linear-gradient(135deg, #c97b8c 0%, #9e475a 100%);
+            color: #fff9fa;
+            border: 1px solid rgba(255, 249, 250, 0.85);
+            box-shadow: 0 8px 20px rgba(158, 71, 90, 0.28);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-princess-primary:hover, .btn-princess-primary:active {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(158, 71, 90, 0.38);
+            background: linear-gradient(135deg, #d38797 0%, #8b3a4c 100%);
+        }
+
+        .btn-princess-secondary {
+            background: rgba(255, 249, 250, 0.92);
+            color: #9e475a;
+            border: 1px solid #c97b8c;
+            box-shadow: 0 6px 16px rgba(158, 71, 90, 0.14);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-princess-secondary:hover, .btn-princess-secondary:active {
+            transform: translateY(-2px);
+            background: #fff9fa;
+            border-color: #9e475a;
+            box-shadow: 0 10px 20px rgba(158, 71, 90, 0.22);
+        }
+
+        .btn-maps-gold {
+            background: linear-gradient(135deg, #9e475a 0%, #7a3041 100%);
+            color: #fff9fa;
+            border: 1.5px solid #e6c6a5;
+            box-shadow: 0 8px 20px rgba(122, 48, 65, 0.3);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-maps-gold:hover, .btn-maps-gold:active {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(122, 48, 65, 0.42);
+        }
+
+        /* =========================================================
+           MODALES INTERACTIVES (CALENDRIER & LIEU)
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            max-width: 440px;
+            margin: 0 auto;
+            background: rgba(122, 48, 65, 0.45);
+            backdrop-filter: blur(6px);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            width: 100%;
+            background-color: #fff9fa;
+            background-image: radial-gradient(rgba(201, 123, 140, 0.12) 1px, transparent 0);
+            background-size: 16px 16px;
+            border: 2px solid #dfaab5;
+            border-radius: 26px;
+            padding: 1.5rem 1.25rem;
+            box-shadow: 0 25px 50px rgba(122, 48, 65, 0.32), inset 0 0 0 4px #fff9fa, inset 0 0 0 5.5px #f7e4e8;
+            transform: scale(0.92) translateY(15px);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.active .modal-card {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Calendrier rose poudré & dentelle */
+        .lace-calendar-box {
+            background: linear-gradient(180deg, #fff9fa 0%, #fdf0f3 100%);
+            border: 1.5px dashed #c97b8c;
+            border-radius: 20px;
+            padding: 0.85rem;
+            box-shadow: 0 8px 20px rgba(201, 123, 140, 0.15);
+        }
+
+        .cal-day-cell {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #7a3041;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .cal-day-highlight {
+            background: linear-gradient(135deg, #c97b8c 0%, #9e475a 100%);
+            color: #fff9fa !important;
+            font-weight: 700;
+            box-shadow: 0 0 12px rgba(201, 123, 140, 0.85);
+            animation: heartbeatDate 2s infinite ease-in-out;
+        }
+
+        .cal-day-highlight::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px dashed #d4a373;
+            animation: spinSlow 12s linear infinite;
+        }
+
+        @keyframes heartbeatDate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.13); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Canvas pétales & paillettes */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 45;
+        }
+
+        /* =========================================================
+           AFFICHAGE EXCLUSIF FRANÇAIS OU ARABE (PAS DE MODE BILINGUE)
+           ========================================================= */
+        body.lang-fr .only-ar { display: none !important; }
+        body.lang-ar .only-fr { display: none !important; }
+    </style>
+</head>
+<body class="lang-fr">
+
+    <!-- =========================================================================
+         CONFIGURATION PERSONNALISABLE DE L'INVITATION AQIQAH
+         Modifiez simplement les valeurs ci-dessous selon vos besoins.
+         ========================================================================= -->
+    <script>
+        const CONFIG = {
+            prenomFilleFR: "Imane",
+            prenomFilleAR: "إيمان",
+
+            // Date & Heure de l'événement (format ISO pour le compte à rebours)
+            dateEvenementISO: "2026-12-18T16:00:00",
+            dateDebutICS: "20261218T160000",
+            dateFinICS: "20261218T210000",
+
+            // Informations du calendrier visuel (Décembre 2026 : 1er = Mardi -> décalage 1 case)
+            moisCalendrierFR: "Décembre 2026",
+            moisCalendrierAR: "ديسمبر 2026",
+            jourCible: 18,
+            nombreJoursMois: 31,
+            decalagePremierJour: 1, // 0=Lun, 1=Mar, 2=Mer, 3=Jeu, 4=Ven, 5=Sam, 6=Dim
+
+            // Textes Date & Heure affichés
+            dateCompleteFR: "Vendredi 18 Décembre 2026",
+            heureCompleteFR: "À partir de 16h00",
+            dateCompleteAR: "الجمعة 18 ديسمبر 2026",
+            heureCompleteAR: "ابتداءً من الساعة 16:00 مساءً",
+
+            // Adresse & Localisation Google Maps
+            adresseFR: "Maison familiale",
+            adresseAR: "المنزل العائلي",
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Alger",
+
+            // Activation du carillon doux à l'ouverture (true / false)
+            activerSonOuverture: true
+        };
+    </script>
+
+    <!-- Canvas pour les pétales de rose et paillettes or rose -->
+    <canvas id="petals-canvas"></canvas>
+
+    <div class="app-shell">
+
+        <!-- =========================================================================
+             ÉCRAN 1 : ENVELOPPE INTERACTIVE (enveloppe rose2.jpg)
+             Choix exclusif de langue (Français OU العربية) + Ouverture
+             ========================================================================= -->
+        <section id="envelope-screen" role="button" tabindex="0" aria-label="Cliquez pour ouvrir l'invitation Aqiqah">
+
+            <!-- En-tête doux + Sélecteur exclusif Français / العربية -->
+            <div class="relative z-20 pt-6 px-5 text-center w-full">
+
+                <!-- Sélecteur de langue exclusif (stopPropagation pour ne pas ouvrir au changement de langue) -->
+                <div class="lang-switcher-container inline-flex rounded-full bg-powder-50/95 p-1 border border-rosegold/70 shadow-md mb-2.5"
+                     role="group" aria-label="Choisir la langue / اختر اللغة">
+                    <button type="button" data-lang="fr"
+                            class="lang-choice-btn active px-4 py-1 rounded-full text-xs font-sans font-semibold bg-powder-600 text-white shadow-sm transition">
+                        Français
+                    </button>
+                    <button type="button" data-lang="ar"
+                            class="lang-choice-btn px-4 py-1 rounded-full text-sm font-amiri font-bold text-powder-700 transition">
+                        العربية
+                    </button>
+                </div>
+
+                <!-- Titre supérieur dans la langue choisie -->
+                <p class="only-fr font-sans text-[10px] tracking-[0.26em] uppercase text-powder-600/90 font-semibold">
+                    Invitation Digitale • Aqiqah
+                </p>
+                <p class="only-ar font-kufi text-xs tracking-wide text-powder-600 font-semibold" dir="rtl">
+                    دعوة عقيقة مباركة
+                </p>
+
+                <!-- Prénom Imane / إيمان dans la langue choisie -->
+                <h1 id="env-baby-name-fr" class="only-fr font-vibes text-5xl text-powder-600 mt-0.5 drop-shadow-sm">
+                    Imane
+                </h1>
+                <h1 id="env-baby-name-ar" class="only-ar font-ruqaa text-4xl text-powder-600 mt-1 drop-shadow-sm" dir="rtl">
+                    إيمان
+                </h1>
+
+                <div class="ornament-divider">
+                    <span class="text-rosegold text-xs">❀</span>
+                </div>
+            </div>
+
+            <!-- Halo lumineux pulsant centré sur le sceau camée cygne -->
+            <div class="cameo-hotspot" id="cameo-seal-trigger">
+                <div class="cameo-pulse"></div>
+                <div class="cameo-pulse-outer"></div>
+            </div>
+
+            <!-- Bouton élégant en bas de l'enveloppe dans la langue choisie -->
+            <div class="relative z-10 pb-8 px-4 text-center w-full">
+                <button type="button"
+                        class="btn-princess-primary inline-flex flex-col items-center justify-center px-7 py-3 rounded-full mx-auto">
+                    <span class="only-fr font-serif italic text-lg tracking-wide leading-tight">
+                        Cliquez pour ouvrir l'invitation
+                    </span>
+                    <span class="only-ar font-amiri text-lg font-bold leading-tight" dir="rtl">
+                        انقر لفتح بطاقة الدعوة
+                    </span>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =========================================================================
+             ÉCRAN 2 : CARTE D'INVITATION PRINCIPALE (cadre rose3.jpg)
+             ========================================================================= -->
+        <main id="invitation-screen">
+
+            <!-- Barre discrète en haut permettant de changer de langue à tout moment -->
+            <div class="sticky top-0 z-30 flex items-center justify-between px-3.5 py-2 bg-powder-50/90 backdrop-blur-md border-b border-powder-300/60" dir="ltr">
+                <div class="flex items-center gap-1.5 text-powder-600">
+                    <!-- Petite icône cygne SVG -->
+                    <svg class="w-4 h-4 fill-current text-powder-500" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18.5 6.5c-1.1 0-2 .9-2 2 0 .4.1.8.3 1.1-.7.7-1.8 1.4-3.3 1.4-1.7 0-2.8-1-4.2-1-1.9 0-3.8 1.5-4.5 3.5-.3.8-.3 1.7-.1 2.5H3.5c-.3 0-.5.2-.5.5s.2.5.5.5h15c1.9 0 3.5-1.6 3.5-3.5 0-1.5-1-2.8-2.3-3.3.2-.5.3-1.1.3-1.7 0-1.1-.9-2-2-2zm-10 9.5c-.4-.7-.4-1.6-.1-2.3.5-1.4 1.9-2.5 3.3-2.5 1.1 0 2.1.8 3.6.8 1.4 0 2.5-.5 3.3-1.1.9.4 1.4 1.3 1.4 2.3 0 1.4-1.1 2.5-2.5 2.5H8.5z"/>
+                    </svg>
+                    <span class="only-fr font-sans text-[10px] uppercase tracking-widest font-semibold text-powder-600">
+                        Aqiqah d'Imane
+                    </span>
+                    <span class="only-ar font-kufi text-xs font-semibold text-powder-600">
+                        عقيقة إيمان
+                    </span>
+                </div>
+
+                <!-- Bouton exclusif Français OU العربية -->
+                <div class="lang-switcher-container inline-flex rounded-full bg-powder-200/85 p-0.5 border border-powder-300" role="group" aria-label="Choix de la langue">
+                    <button type="button" data-lang="fr"
+                            class="lang-choice-btn active px-3 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-powder-600 text-white transition">
+                        Français
+                    </button>
+                    <button type="button" data-lang="ar"
+                            class="lang-choice-btn px-3 py-0.5 rounded-full text-xs font-amiri font-bold text-powder-700 transition">
+                        العربية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteneur principal avec l'image cadre rose3.jpg -->
+            <section id="lace-frame-container" class="lace-card-wrapper">
+                <div class="w-full max-w-[330px] mx-auto bow-clearance">
+
+                    <!-- Verset coranique doré -->
+                    <div class="mb-2">
+                        <p class="font-amiri text-[15px] sm:text-[16px] font-bold quran-verse-gold leading-relaxed" dir="rtl">
+                            ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ﴾
+                        </p>
+                        <p class="only-fr font-serif italic text-xs sm:text-[13px] text-powder-600/95 mt-0.5">
+                            « Louange à Allah par la grâce duquel s’accomplissent les bonnes œuvres »
+                        </p>
+                        <p class="only-ar font-amiri text-[14px] text-powder-600 font-semibold mt-0.5" dir="rtl">
+                            « الحمد لله الذي بنعمته تتم الصالحات »
+                        </p>
+                    </div>
+
+                    <div class="ornament-divider">
+                        <span class="text-rosegold text-xs">✦</span>
+                    </div>
+
+                    <!-- Titre selon la langue choisie -->
+                    <div class="my-1.5">
+                        <p class="only-fr font-serif italic text-lg sm:text-xl text-powder-600 font-semibold tracking-wide">
+                            Aqiqah de notre petite princesse
+                        </p>
+                        <h2 class="only-ar font-ruqaa text-3xl sm:text-[2.2rem] text-powder-600 leading-snug" dir="rtl">
+                            عقيقة مباركة
+                        </h2>
+                    </div>
+
+                    <!-- Prénom Imane / إيمان en calligraphie scintillante -->
+                    <div class="my-2.5 float-gentle">
+                        <h3 id="card-name-fr" class="only-fr font-vibes text-[3.4rem] sm:text-[3.8rem] leading-none shimmer-text drop-shadow-sm">
+                            Imane
+                        </h3>
+                        <h3 id="card-name-ar" class="only-ar font-ruqaa text-4xl sm:text-[2.75rem] leading-snug shimmer-text drop-shadow-sm" dir="rtl">
+                            إيمان
+                        </h3>
+                    </div>
+
+                    <!-- Texte d'invitation chaleureux (exclusivement FR ou AR) -->
+                    <div class="my-2.5 px-1">
+                        <p class="only-fr font-serif italic text-[15.5px] sm:text-[16.5px] leading-[1.55] text-powder-700">
+                            C'est avec une immense joie que nous vous invitons à partager notre bonheur lors de l'Aqiqah de notre fille <strong>Imane</strong>. Votre présence honorera notre fête.
+                        </p>
+                        <p class="only-ar font-amiri text-[16.5px] sm:text-[17.5px] leading-[1.75] text-powder-700" dir="rtl">
+                            الحمد لله الذي أعطانا من فضله ورزقنا بمولودتنا <strong>« إيمان »</strong>، يسعدنا ويشرفنا دعوتكم لمشاركتنا فرحة عقيقتها، فحضوركم يزيد بهجتنا وسرورنا.
+                        </p>
+                    </div>
+
+                    <!-- Boutons interactifs : Date & Heure + Détails du Lieu -->
+                    <div class="grid grid-cols-1 gap-2.5 mt-4 w-full">
+                        <!-- Bouton 1 : Date & Heure -->
+                        <button id="open-date-modal" type="button"
+                                class="btn-princess-primary w-full py-2.5 px-4 rounded-full flex items-center justify-center gap-2 text-center">
+                            <span class="text-sm">📅</span>
+                            <span class="only-fr font-sans text-xs font-semibold tracking-wide">
+                                Date &amp; Heure
+                            </span>
+                            <span class="only-ar font-amiri text-base font-bold">
+                                التاريخ والوقت
+                            </span>
+                        </button>
+
+                        <!-- Bouton 2 : Lieu & Localisation -->
+                        <button id="open-location-modal" type="button"
+                                class="btn-princess-secondary w-full py-2.5 px-4 rounded-full flex items-center justify-center gap-2 text-center">
+                            <span class="text-sm">🏡</span>
+                            <span class="only-fr font-sans text-xs font-semibold tracking-wide">
+                                Lieu &amp; Localisation
+                            </span>
+                            <span class="only-ar font-amiri text-base font-bold">
+                                المكان والموقع
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Message de fin animé : Soyez les bienvenus -->
+                    <div class="mt-4 pt-2.5 border-t border-powder-400/45">
+                        <div class="flex items-center justify-center gap-2 text-rosegold text-xs mb-1">
+                            <span>🎀</span>
+                            <span>❀</span>
+                            <span>🦢</span>
+                            <span>❀</span>
+                            <span>🎀</span>
+                        </div>
+                        <p class="only-fr font-vibes text-3xl text-powder-600 leading-tight">
+                            Soyez les bienvenus
+                        </p>
+                        <p class="only-ar font-ruqaa text-xl sm:text-2xl text-powder-600 mt-0.5" dir="rtl">
+                            أهلاً وسهلاً بكم
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+    <!-- =========================================================================
+         MODALE 1 : CALENDRIER ROSE POUDRÉ & COMPTE À REBOURS
+         ========================================================================= -->
+    <div id="date-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="date-modal-title">
+        <div class="modal-card text-center">
+            <!-- Bouton fermer -->
+            <button type="button" class="close-modal-btn absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-powder-200 text-powder-700 hover:bg-powder-300 flex items-center justify-center font-sans text-sm font-bold transition" aria-label="Fermer">
+                ✕
+            </button>
+
+            <p class="only-fr font-sans text-[10px] uppercase tracking-[0.25em] text-powder-500 font-semibold">
+                Save the Date
+            </p>
+            <p class="only-ar font-kufi text-xs text-powder-500 font-semibold">
+                احفظوا التاريخ
+            </p>
+
+            <h3 id="date-modal-title" class="only-fr font-vibes text-3xl text-powder-600 mt-0.5">
+                Date &amp; Heure
+            </h3>
+            <h3 class="only-ar font-ruqaa text-2xl text-powder-600 mt-0.5">
+                موعد الاحتفال بالعقيقة
+            </h3>
+
+            <div class="ornament-divider my-2">
+                <span class="text-rosegold text-xs">❀</span>
+            </div>
+
+            <!-- Calendrier Rose Poudré & Dentelle -->
+            <div class="lace-calendar-box my-3" dir="ltr">
+                <div class="flex items-center justify-center px-2 mb-2">
+                    <span id="cal-month-fr" class="only-fr font-serif font-bold text-sm text-powder-700 uppercase tracking-wider">
+                        Décembre 2026
+                    </span>
+                    <span id="cal-month-ar" class="only-ar font-amiri font-bold text-base text-powder-700">
+                        ديسمبر 2026
+                    </span>
+                </div>
+
+                <!-- En-têtes des jours -->
+                <div id="calendar-weekdays-grid" class="grid grid-cols-7 gap-1 text-center mb-1"></div>
+
+                <!-- Grille des jours générée en JS -->
+                <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+            </div>
+
+            <!-- Détails écrits de la date et l'heure -->
+            <div class="bg-powder-100/90 rounded-2xl p-2.5 border border-powder-300 mb-3">
+                <p id="modal-date-fr" class="only-fr font-serif font-bold text-base text-powder-700">
+                    Vendredi 18 Décembre 2026 • À partir de 16h00
+                </p>
+                <p id="modal-date-ar" class="only-ar font-amiri text-base text-powder-700 font-bold" dir="rtl">
+                    الجمعة 18 ديسمبر 2026 • ابتداءً من الساعة 16:00 مساءً
+                </p>
+            </div>
+
+            <!-- Compte à rebours en direct -->
+            <div class="mb-3.5" dir="ltr">
+                <p class="only-fr font-sans text-[10px] uppercase tracking-widest text-powder-500 font-semibold mb-1.5">
+                    Compte à rebours
+                </p>
+                <p class="only-ar font-kufi text-xs text-powder-500 font-semibold mb-1.5">
+                    العد التنازلي
+                </p>
+
+                <div class="grid grid-cols-4 gap-2">
+                    <div class="bg-gradient-to-b from-powder-500 to-powder-600 text-white rounded-2xl py-2 px-1 shadow">
+                        <span id="cd-days" class="font-serif text-xl font-bold block leading-none">00</span>
+                        <span class="only-fr font-sans text-[8.5px] uppercase tracking-wider opacity-90">Jours</span>
+                        <span class="only-ar font-amiri text-xs opacity-95">أيام</span>
+                    </div>
+                    <div class="bg-gradient-to-b from-powder-500 to-powder-600 text-white rounded-2xl py-2 px-1 shadow">
+                        <span id="cd-hours" class="font-serif text-xl font-bold block leading-none">00</span>
+                        <span class="only-fr font-sans text-[8.5px] uppercase tracking-wider opacity-90">Heures</span>
+                        <span class="only-ar font-amiri text-xs opacity-95">ساعات</span>
+                    </div>
+                    <div class="bg-gradient-to-b from-powder-500 to-powder-600 text-white rounded-2xl py-2 px-1 shadow">
+                        <span id="cd-minutes" class="font-serif text-xl font-bold block leading-none">00</span>
+                        <span class="only-fr font-sans text-[8.5px] uppercase tracking-wider opacity-90">Min</span>
+                        <span class="only-ar font-amiri text-xs opacity-95">دقائق</span>
+                    </div>
+                    <div class="bg-gradient-to-b from-powder-500 to-powder-600 text-white rounded-2xl py-2 px-1 shadow">
+                        <span id="cd-seconds" class="font-serif text-xl font-bold block leading-none">00</span>
+                        <span class="only-fr font-sans text-[8.5px] uppercase tracking-wider opacity-90">Sec</span>
+                        <span class="only-ar font-amiri text-xs opacity-95">ثواني</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton téléchargement .ics -->
+            <button id="download-ics-btn" type="button"
+                    class="btn-princess-secondary w-full py-2.5 px-4 rounded-full inline-flex items-center justify-center gap-2 text-xs font-semibold">
+                <span>🗓️</span>
+                <span class="only-fr font-sans">Ajouter au calendrier (.ics)</span>
+                <span class="only-ar font-amiri text-sm font-bold">إضافة إلى التقويم (.ics)</span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         MODALE 2 : LIEU (MAISON FAMILIALE) & LOCALISATION GOOGLE MAPS
+         ========================================================================= -->
+    <div id="location-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="location-modal-title">
+        <div class="modal-card text-center">
+            <!-- Bouton fermer -->
+            <button type="button" class="close-modal-btn absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-powder-200 text-powder-700 hover:bg-powder-300 flex items-center justify-center font-sans text-sm font-bold transition" aria-label="Fermer">
+                ✕
+            </button>
+
+            <div class="w-12 h-12 rounded-full bg-powder-200 border border-powder-400 flex items-center justify-center mx-auto mb-2 text-xl shadow-sm">
+                🏡
+            </div>
+
+            <p class="only-fr font-sans text-[10px] uppercase tracking-[0.25em] text-powder-500 font-semibold">
+                Réception
+            </p>
+            <p class="only-ar font-kufi text-xs text-powder-500 font-semibold">
+                مكان الحفل
+            </p>
+
+            <h3 id="location-modal-title" class="only-fr font-vibes text-3xl text-powder-600 mt-0.5">
+                Lieu de la Cérémonie
+            </h3>
+            <h3 class="only-ar font-ruqaa text-2xl text-powder-600 mt-0.5">
+                عنوان العقيقة
+            </h3>
+
+            <div class="ornament-divider my-2">
+                <span class="text-rosegold text-xs">❀</span>
+            </div>
+
+            <div class="bg-powder-100/90 rounded-2xl p-4 border border-powder-300 my-3">
+                <p id="modal-address-fr" class="only-fr font-serif font-bold text-2xl text-powder-700 leading-snug">
+                    Maison familiale
+                </p>
+                <p id="modal-address-ar" class="only-ar font-amiri font-bold text-2xl text-powder-700 leading-snug" dir="rtl">
+                    المنزل العائلي
+                </p>
+            </div>
+
+            <a id="btn-google-maps"
+               href="https://www.google.com/maps/search/?api=1&query=Alger"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-maps-gold w-full py-3 px-4 rounded-full inline-flex items-center justify-center gap-2 font-semibold">
+                <span>📍</span>
+                <span class="only-fr font-sans text-xs tracking-wide">Ouvrir la localisation sur Google Maps</span>
+                <span class="only-ar font-amiri text-base">فتح الموقع على خرائط غوغل</span>
+            </a>
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         LOGIQUE JAVASCRIPT : LANGUE EXCLUSIVE, ANIMATIONS, CALENDRIER & MAPS
+         ========================================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentLang = 'fr';
+
+            // 1. Injection des données depuis CONFIG
+            document.getElementById('env-baby-name-fr').textContent = CONFIG.prenomFilleFR;
+            document.getElementById('env-baby-name-ar').textContent = CONFIG.prenomFilleAR;
+            document.getElementById('card-name-fr').textContent = CONFIG.prenomFilleFR;
+            document.getElementById('card-name-ar').textContent = CONFIG.prenomFilleAR;
+
+            document.getElementById('cal-month-fr').textContent = CONFIG.moisCalendrierFR;
+            document.getElementById('cal-month-ar').textContent = CONFIG.moisCalendrierAR;
+            document.getElementById('modal-date-fr').textContent = `${CONFIG.dateCompleteFR} • ${CONFIG.heureCompleteFR}`;
+            document.getElementById('modal-date-ar').textContent = `${CONFIG.dateCompleteAR} • ${CONFIG.heureCompleteAR}`;
+
+            document.getElementById('modal-address-fr').textContent = CONFIG.adresseFR;
+            document.getElementById('modal-address-ar').textContent = CONFIG.adresseAR;
+
+            // Configuration sécurisée du bouton Google Maps dans la modale
+            const mapsBtn = document.getElementById('btn-google-maps');
+            if (mapsBtn) {
+                mapsBtn.href = CONFIG.googleMapsUrl;
+                mapsBtn.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    window.open(CONFIG.googleMapsUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            // Vérification de secours si cadre rose3.jpg n'est pas trouvé
+            const frameTestImg = new Image();
+            frameTestImg.onerror = () => {
+                document.getElementById('lace-frame-container').classList.add('fallback-frame');
+            };
+            frameTestImg.src = 'cadre rose3.jpg';
+
+            // 2. Génération du calendrier rose poudré selon la langue choisie
+            function buildCalendar(lang) {
+                const weekdaysGrid = document.getElementById('calendar-weekdays-grid');
+                const daysGrid = document.getElementById('calendar-days-grid');
+                weekdaysGrid.innerHTML = '';
+                daysGrid.innerHTML = '';
+
+                const weekdays = lang === 'ar'
+                    ? ['إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت', 'أحد']
+                    : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+
+                weekdays.forEach((dayLabel, idx) => {
+                    const span = document.createElement('span');
+                    span.className = lang === 'ar'
+                        ? 'font-amiri text-[11px] font-bold text-powder-600'
+                        : `font-sans text-[9px] uppercase ${idx === 4 ? 'font-bold text-powder-600' : 'font-semibold text-powder-500'}`;
+                    span.textContent = dayLabel;
+                    weekdaysGrid.appendChild(span);
+                });
+
+                for (let i = 0; i < CONFIG.decalagePremierJour; i++) {
+                    const empty = document.createElement('div');
+                    empty.className = 'cal-day-cell';
+                    daysGrid.appendChild(empty);
+                }
+
+                for (let day = 1; day <= CONFIG.nombreJoursMois; day++) {
+                    const cell = document.createElement('div');
+                    cell.textContent = day;
+                    if (day === CONFIG.jourCible) {
+                        cell.className = 'cal-day-cell cal-day-highlight';
+                        cell.title = lang === 'ar'
+                            ? `${CONFIG.dateCompleteAR} (${CONFIG.heureCompleteAR})`
+                            : `${CONFIG.dateCompleteFR} (${CONFIG.heureCompleteFR})`;
+                    } else {
+                        cell.className = 'cal-day-cell';
+                    }
+                    daysGrid.appendChild(cell);
+                }
+            }
+
+            // 3. Changement de langue exclusif (Français OU Arabe)
+            function setLanguage(lang) {
+                currentLang = lang;
+                const isAr = lang === 'ar';
+
+                document.documentElement.lang = isAr ? 'ar' : 'fr';
+                document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+                document.body.classList.remove('lang-fr', 'lang-ar');
+                document.body.classList.add(isAr ? 'lang-ar' : 'lang-fr');
+
+                document.title = isAr
+                    ? `عقيقة ${CONFIG.prenomFilleAR} — دعوة رقمية`
+                    : `Aqiqah d'${CONFIG.prenomFilleFR} — Invitation Digitale`;
+
+                // Mise à jour visuelle de tous les boutons de langue (enveloppe + barre haute)
+                document.querySelectorAll('.lang-choice-btn').forEach(btn => {
+                    const active = btn.dataset.lang === lang;
+                    btn.classList.toggle('active', active);
+                    btn.classList.toggle('bg-powder-600', active);
+                    btn.classList.toggle('text-white', active);
+                    btn.classList.toggle('text-powder-700', !active);
+                });
+
+                buildCalendar(lang);
+            }
+
+            // Initialisation en Français par défaut
+            setLanguage('fr');
+
+            // Écouteurs sur les boutons de choix de langue
+            document.querySelectorAll('.lang-choice-btn').forEach(btn => {
+                btn.addEventListener('click', (event) => {
+                    event.stopPropagation(); // Empêche l'ouverture automatique de l'enveloppe quand on choisit la langue
+                    setLanguage(btn.dataset.lang);
+                });
+            });
+
+            // 4. Carillon doux Web Audio API à l'ouverture de l'enveloppe
+            function playGentleChime() {
+                if (!CONFIG.activerSonOuverture) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+
+                        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + idx * 0.14 + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 1.4);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + idx * 0.14);
+                        osc.stop(ctx.currentTime + idx * 0.14 + 1.45);
+                    });
+                } catch (e) {
+                    // Ignorer si l'audio est bloqué par le navigateur
+                }
+            }
+
+            // 5. Animation de pétales roses et paillettes or rose sur Canvas
+            const canvas = document.getElementById('petals-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+
+            function resizeCanvas() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function spawnPetals(count, burst = false) {
+                const palette = ['#f7e4e8', '#dfaab5', '#c97b8c', '#d4a373', '#ffffff'];
+                for (let i = 0; i < count; i++) {
+                    petals.push({
+                        x: burst ? canvas.width / 2 + (Math.random() - 0.5) * 90 : Math.random() * canvas.width,
+                        y: burst ? canvas.height * 0.52 : -15 - Math.random() * canvas.height,
+                        vx: burst ? (Math.random() - 0.5) * 6.5 : (Math.random() - 0.5) * 0.7,
+                        vy: burst ? (Math.random() - 0.7) * 6.5 : 0.6 + Math.random() * 0.9,
+                        size: burst ? 3 + Math.random() * 4 : 2.5 + Math.random() * 3.5,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.05,
+                        alpha: 0.85,
+                        decay: burst ? 0.011 : 0.0008,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        isPetal: Math.random() > 0.35
+                    });
+                }
+            }
+
+            spawnPetals(24, false);
+
+            function animatePetals() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = petals.length - 1; i >= 0; i--) {
+                    const p = petals[i];
+                    p.x += p.vx + Math.sin(p.y * 0.02) * 0.35;
+                    p.y += p.vy;
+                    p.rotation += p.rotSpeed;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0 || p.y > canvas.height + 20) {
+                        petals.splice(i, 1);
+                        if (petals.length < 22) {
+                            spawnPetals(1, false);
+                        }
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+
+                    if (p.isPetal) {
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+                requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+
+            // 6. Ouverture de l'enveloppe
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const invitationScreen = document.getElementById('invitation-screen');
+
+            function openEnvelope() {
+                if (envelopeScreen.classList.contains('opened')) return;
+                envelopeScreen.classList.add('opened');
+                invitationScreen.classList.add('visible');
+                spawnPetals(55, true);
+                playGentleChime();
+            }
+
+            envelopeScreen.addEventListener('click', openEnvelope);
+            envelopeScreen.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+
+            // 7. Gestion des modales (Date & Heure / Lieu & Localisation)
+            const dateModal = document.getElementById('date-modal');
+            const locationModal = document.getElementById('location-modal');
+
+            document.getElementById('open-date-modal').addEventListener('click', () => {
+                dateModal.classList.add('active');
+            });
+
+            document.getElementById('open-location-modal').addEventListener('click', () => {
+                locationModal.classList.add('active');
+            });
+
+            document.querySelectorAll('.close-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    dateModal.classList.remove('active');
+                    locationModal.classList.remove('active');
+                });
+            });
+
+            [dateModal, locationModal].forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+
+            // 8. Compte à rebours en direct
+            const targetTime = new Date(CONFIG.dateEvenementISO).getTime();
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = Math.max(0, targetTime - now);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 9. Téléchargement du fichier calendrier (.ics)
+            document.getElementById('download-ics-btn').addEventListener('click', () => {
+                const isAr = currentLang === 'ar';
+                const summary = isAr
+                    ? `عقيقة ${CONFIG.prenomFilleAR}`
+                    : `Aqiqah d'${CONFIG.prenomFilleFR}`;
+                const description = isAr
+                    ? `يسعدنا دعوتكم لمشاركتنا فرحة عقيقة ابنتنا الغالية ${CONFIG.prenomFilleAR}.`
+                    : `C'est avec une immense joie que nous vous invitons à l'Aqiqah de notre petite princesse ${CONFIG.prenomFilleFR}.`;
+                const location = isAr ? CONFIG.adresseAR : CONFIG.adresseFR;
+
+                const icsLines = [
+                    "BEGIN:VCALENDAR",
+                    "VERSION:2.0",
+                    "PRODID:-//Invitation Digitale//Aqiqah//FR",
+                    "BEGIN:VEVENT",
+                    `DTSTART:${CONFIG.dateDebutICS}`,
+                    `DTEND:${CONFIG.dateFinICS}`,
+                    `SUMMARY:${summary}`,
+                    `DESCRIPTION:${description}`,
+                    `LOCATION:${location}`,
+                    "END:VEVENT",
+                    "END:VCALENDAR"
+                ].join("\r\n");
+
+                const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `Aqiqah-${CONFIG.prenomFilleFR}.ics`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+        });
+    </script>
+</body>
+</html>
