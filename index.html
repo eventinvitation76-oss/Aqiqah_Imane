@@ -51,6 +51,8 @@
     <style>
         :root {
             --powder-pink: #f7e4e8;
+            --powder-soft: #fbf0f2;
+            --powder-warm: #f6e2e6;
             --antique-rose: #c97b8c;
             --soft-raspberry: #9e475a;
             --pearl-cream: #fff9fa;
@@ -65,10 +67,7 @@
         body {
             margin: 0;
             padding: 0;
-            background-color: #f3dce1;
-            background-image:
-                radial-gradient(circle at 20% 20%, #fff6f8 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, #ebd0d6 0%, #e5c3cb 100%);
+            background: linear-gradient(180deg, #fbf0f2 0%, #f7e4e8 50%, #f6e2e6 100%);
             font-family: 'Cormorant Garamond', serif;
             color: var(--soft-raspberry);
             overflow-x: hidden;
@@ -79,15 +78,15 @@
             font-family: 'Amiri', serif;
         }
 
-        /* Coque principale mobile-first centrée sur ordinateur */
+        /* Coque principale mobile-first centrée sur ordinateur avec continuité rose poudré */
         .app-shell {
             max-width: 440px;
             width: 100%;
             min-height: 100vh;
             margin: 0 auto;
             position: relative;
-            background-color: var(--pearl-cream);
-            box-shadow: 0 25px 60px rgba(158, 71, 90, 0.25), 0 0 0 1px rgba(201, 123, 140, 0.3);
+            background: linear-gradient(180deg, #fbf0f2 0%, #f7e4e8 50%, #f6e2e6 100%);
+            box-shadow: 0 25px 60px rgba(158, 71, 90, 0.2), 0 0 0 1px rgba(201, 123, 140, 0.28);
             overflow-x: hidden;
         }
 
@@ -100,7 +99,7 @@
             max-width: 440px;
             margin: 0 auto;
             z-index: 50;
-            direction: ltr; /* Empêche l'inversion horizontale de l'image en mode arabe */
+            direction: ltr; /* Conserve l'orientation naturelle de la photo d'enveloppe */
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -115,17 +114,17 @@
             user-select: none;
         }
 
-        /* Voile dégradé léger en haut et en bas pour garantir la lisibilité */
+        /* Dégradé rose poudré doux en haut et en bas pour une lecture nette */
         #envelope-screen::before {
             content: '';
             position: absolute;
             inset: 0;
             background: linear-gradient(
                 180deg,
-                rgba(255, 249, 250, 0.88) 0%,
-                rgba(255, 249, 250, 0.14) 28%,
-                rgba(247, 228, 232, 0.08) 68%,
-                rgba(255, 249, 250, 0.92) 100%
+                rgba(251, 240, 242, 0.9) 0%,
+                rgba(251, 240, 242, 0.14) 28%,
+                rgba(246, 226, 230, 0.08) 68%,
+                rgba(251, 240, 242, 0.92) 100%
             );
             pointer-events: none;
             z-index: 1;
@@ -183,6 +182,7 @@
             opacity: 0;
             transform: translateY(14px);
             transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+            background: linear-gradient(180deg, #fbf0f2 0%, #f7e4e8 50%, #f6e2e6 100%);
         }
 
         #invitation-screen.visible {
@@ -190,35 +190,44 @@
             transform: translateY(0);
         }
 
-        .lace-card-wrapper {
+        /* Barre supérieure rose poudré continue sans bande grise */
+        .topbar-powder {
+            background: linear-gradient(180deg, rgba(251, 240, 242, 0.96) 0%, rgba(247, 228, 232, 0.94) 100%);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(201, 123, 140, 0.28);
+        }
+
+        /* Conteneur de la carte d'invitation harmonisé avec cadre rose3.jpg */
+        .invitation-card {
             position: relative;
             width: 100%;
-            min-height: 110vh;
-            background-color: #f7e4e8;
+            min-height: calc(170vh - 46px);
+            background-color: #fbf0f2;
             background-image: url('cadre rose3.jpg');
             background-size: 100% 100%;
-            background-position: center;
+            background-position: top center;
             background-repeat: no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            /* Marges étudiées pour respecter le cadre dentelle et éviter le nœud en haut à gauche */
-            padding: 5.2rem 2.35rem 4.4rem 2.35rem;
+            margin: 0;
+            /* Marges étudiées pour épouser la dentelle et dégager le nœud en haut à gauche */
+            padding: 4.8rem 2.35rem 4.2rem 2.35rem;
             text-align: center;
         }
 
-        /* Fallback motif dentelle CSS au cas où l'image locale n'est pas encore chargée */
-        .lace-card-wrapper.fallback-frame {
+        /* Repli esthétique rose poudré si cadre rose3.jpg n'est pas encore chargé */
+        .invitation-card.fallback-frame {
             background-image: none;
-            background-color: #f7e4e8;
-            border: 14px solid #fff9fa;
-            box-shadow: inset 0 0 0 2px #dfaab5, inset 0 0 25px rgba(201, 123, 140, 0.25);
+            background: linear-gradient(180deg, #fbf0f2 0%, #f7e4e8 55%, #f6e2e6 100%);
+            border: 12px solid #fff9fa;
+            box-shadow: inset 0 0 0 2px #dfaab5, inset 0 0 25px rgba(201, 123, 140, 0.22);
         }
 
         /* Zone de dégagement en haut à gauche pour le nœud en dentelle */
         .bow-clearance {
-            padding-top: 1.45rem;
+            padding-top: 1.4rem;
         }
 
         /* Verset coranique doré */
@@ -429,7 +438,7 @@
         }
 
         /* =========================================================
-           AFFICHAGE EXCLUSIF FRANÇAIS OU ARABE (PAS DE MODE BILINGUE)
+           AFFICHAGE EXCLUSIF FRANÇAIS OU ARABE
            ========================================================= */
         body.lang-fr .only-ar { display: none !important; }
         body.lang-ar .only-fr { display: none !important; }
@@ -467,7 +476,7 @@
             // Adresse & Localisation Google Maps
             adresseFR: "Maison familiale",
             adresseAR: "المنزل العائلي",
-            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Alger",
+            googleMapsUrl: "https://maps.google.com/?q=Maison+familiale",
 
             // Activation du carillon doux à l'ouverture (true / false)
             activerSonOuverture: true
@@ -548,8 +557,8 @@
              ========================================================================= -->
         <main id="invitation-screen">
 
-            <!-- Barre discrète en haut permettant de changer de langue à tout moment -->
-            <div class="sticky top-0 z-30 flex items-center justify-between px-3.5 py-2 bg-powder-50/90 backdrop-blur-md border-b border-powder-300/60" dir="ltr">
+            <!-- Barre supérieure rose poudré permettant de changer de langue à tout moment -->
+            <div class="topbar-powder sticky top-0 z-30 flex items-center justify-between px-3.5 py-2" dir="ltr">
                 <div class="flex items-center gap-1.5 text-powder-600">
                     <!-- Petite icône cygne SVG -->
                     <svg class="w-4 h-4 fill-current text-powder-500" viewBox="0 0 24 24" aria-hidden="true">
@@ -577,7 +586,7 @@
             </div>
 
             <!-- Conteneur principal avec l'image cadre rose3.jpg -->
-            <section id="lace-frame-container" class="lace-card-wrapper">
+            <section id="lace-frame-container" class="invitation-card">
                 <div class="w-full max-w-[330px] mx-auto bow-clearance">
 
                     <!-- Verset coranique doré -->
@@ -627,7 +636,7 @@
                         </p>
                     </div>
 
-                    <!-- Boutons interactifs : Date & Heure + Détails du Lieu -->
+                    <!-- Boutons interactifs : Date & Heure + Lieu & Localisation -->
                     <div class="grid grid-cols-1 gap-2.5 mt-4 w-full">
                         <!-- Bouton 1 : Date & Heure -->
                         <button id="open-date-modal" type="button"
@@ -819,13 +828,13 @@
             </div>
 
             <a id="btn-google-maps"
-               href="https://www.google.com/maps/search/?api=1&query=Alger"
+               href="https://maps.google.com/?q=Maison+familiale"
                target="_blank"
                rel="noopener noreferrer"
                class="btn-maps-gold w-full py-3 px-4 rounded-full inline-flex items-center justify-center gap-2 font-semibold">
                 <span>📍</span>
-                <span class="only-fr font-sans text-xs tracking-wide">Ouvrir la localisation sur Google Maps</span>
-                <span class="only-ar font-amiri text-base">فتح الموقع على خرائط غوغل</span>
+                <span class="only-fr font-sans text-xs tracking-wide">Localisation Google Maps</span>
+                <span class="only-ar font-amiri text-base">الموقع على خرائط غوغل</span>
             </a>
         </div>
     </div>
@@ -852,7 +861,7 @@
             document.getElementById('modal-address-fr').textContent = CONFIG.adresseFR;
             document.getElementById('modal-address-ar').textContent = CONFIG.adresseAR;
 
-            // Configuration sécurisée du bouton Google Maps dans la modale
+            // Configuration du lien Google Maps dans la modale
             const mapsBtn = document.getElementById('btn-google-maps');
             if (mapsBtn) {
                 mapsBtn.href = CONFIG.googleMapsUrl;
@@ -863,7 +872,7 @@
                 });
             }
 
-            // Vérification de secours si cadre rose3.jpg n'est pas trouvé
+            // Repli rose poudré si cadre rose3.jpg n'est pas encore chargé
             const frameTestImg = new Image();
             frameTestImg.onerror = () => {
                 document.getElementById('lace-frame-container').classList.add('fallback-frame');
@@ -926,7 +935,6 @@
                     ? `عقيقة ${CONFIG.prenomFilleAR} — دعوة رقمية`
                     : `Aqiqah d'${CONFIG.prenomFilleFR} — Invitation Digitale`;
 
-                // Mise à jour visuelle de tous les boutons de langue (enveloppe + barre haute)
                 document.querySelectorAll('.lang-choice-btn').forEach(btn => {
                     const active = btn.dataset.lang === lang;
                     btn.classList.toggle('active', active);
@@ -938,13 +946,11 @@
                 buildCalendar(lang);
             }
 
-            // Initialisation en Français par défaut
             setLanguage('fr');
 
-            // Écouteurs sur les boutons de choix de langue
             document.querySelectorAll('.lang-choice-btn').forEach(btn => {
                 btn.addEventListener('click', (event) => {
-                    event.stopPropagation(); // Empêche l'ouverture automatique de l'enveloppe quand on choisit la langue
+                    event.stopPropagation();
                     setLanguage(btn.dataset.lang);
                 });
             });
